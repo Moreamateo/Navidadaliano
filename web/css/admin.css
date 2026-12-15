@@ -1,0 +1,26 @@
+/* =====================================================================
+   Panel de administración — estilo "taller de Papá Noel"
+   ===================================================================== */
+.admin-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.admin-head h1 { font-size: clamp(1.35rem, 4.4vw, 2.6rem); margin: 0; display: flex; align-items: center; gap: 12px; }
+.admin-head h1 .gear { display: inline-block; animation: spin-glow 9s linear infinite; }
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin-bottom: 20px; }
+.admin-section { animation: page-in .5s var(--ease-out) both; }
+.admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.admin-toolbar .input { max-width: 320px; min-height: 42px; }
+.inline-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.inline-form .field { margin: 0; flex: 1 1 180px; }
+.row-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.codes-list { display: grid; gap: 8px; max-height: 50vh; overflow-y: auto; margin: 14px 0; }
+.code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(0, 0, 0, .3); border: 1px solid var(--line); flex-wrap: wrap; }
+.code-row .kbd { font-size: 1.05rem; color: var(--gold-100); }
+.draw-box { text-align: center; padding: clamp(18px, 4vw, 34px); }
+.draw-machine { font-size: clamp(3.5rem, 12vw, 6rem); display: inline-block; animation: float 3s ease-in-out infinite; }
+.draw-machine.is-spinning { animation: spin-glow .5s linear infinite; }
+.restriction-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, .25); border: 1px solid var(--line); margin-bottom: 8px; }
+.restriction-item .arrow { color: var(--red-400); font-weight: 900; font-size: 1.2rem; }
+.restriction-item .note { color: var(--cream-dim); font-size: .85rem; flex: 1 1 140px; }
+.audit-list { list-style: none; padding: 0; margin: 0; font-size: .85rem; max-height: 340px; overflow-y: auto; }
+.audit-list li { padding: 8px 4px; border-bottom: 1px dashed rgba(246, 196, 83, .14); display: flex; gap: 10px; justify-content: space-between; }
+.audit-list time { color: var(--cream-dim); white-space: nowrap; }
+.results-hidden { filter: blur(9px); user-select: none; transition: filter .4s; }

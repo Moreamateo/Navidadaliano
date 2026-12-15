@@ -1,0 +1,24 @@
+# Configuración de Supabase CLI — AMIGO INVISIBLE NAVIDAD 2026 FAMILIA ALIANO
+# Las tres funciones verifican el JWT del usuario DENTRO del código
+# (supabase.auth.getUser), compatible con las claves nuevas (publishable/secret)
+# y las legacy. "register" es pública por diseño: valida el código de invitación.
+
+project_id = "amigo-invisible-aliano"
+
+[functions.register]
+verify_jwt = false
+
+[functions.my-assignment]
+verify_jwt = false
+
+[functions.admin]
+verify_jwt = false
+
+[auth]
+# Los registros públicos se hacen SOLO mediante la Edge Function "register"
+enable_signup = false
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false

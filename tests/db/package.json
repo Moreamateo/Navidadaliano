@@ -1,0 +1,12 @@
+{
+  "name": "amigo-invisible-db-tests",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas de la base de datos (PostgreSQL real vía PGlite). Solo para desarrollo.",
+  "scripts": {
+    "test": "node --test db.test.ts"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}

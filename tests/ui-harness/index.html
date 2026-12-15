@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  ARNÉS DE PRUEBA VISUAL — NO es parte de la aplicación publicada.
+  Carga la app real de /web/ pero reemplaza (con un import map) el cliente de
+  Supabase y la capa de datos por simulaciones locales, para revisar el diseño
+  y las animaciones de todas las páginas sin backend.
+  Uso: servir la RAÍZ del proyecto y abrir /tests/ui-harness/
+-->
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <base href="/web/" />
+  <title>[PRUEBA] AMIGO INVISIBLE NAVIDAD 2026 FAMILIA ALIANO</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "/web/js/config.js": "/tests/ui-harness/mock-config.js",
+      "/web/js/lib/supabase.js": "/tests/ui-harness/mock-supabase.js",
+      "/web/js/lib/api.js": "/tests/ui-harness/mock-api.js"
+    }
+  }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="is-loading">
+  <div class="sky" aria-hidden="true"><div class="sky__stars sky__stars--1"></div><div class="sky__stars sky__stars--2"></div><div class="sky__aurora"></div><div class="sky__moon"></div></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div id="lights" class="lights" aria-hidden="true"></div>
+  <header id="topbar" class="topbar" hidden>
+    <a class="brand" href="#/inicio"><span class="brand__star">★</span><span class="brand__text"><b>Amigo Invisible</b><small>Navidad 2026 · Familia Aliano</small></span></a>
+    <nav class="nav" id="nav"></nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  </header>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" hidden></aside>
+  <main id="view" class="view" tabindex="-1"></main>
+  <div class="fx-dock" id="fx-dock">
+    <button class="fx-dock__btn" data-fx="music" aria-pressed="false"><span>🎵</span><em>Música</em></button>
+    <button class="fx-dock__btn" data-fx="sfx" aria-pressed="true"><span>🔔</span><em>Sonidos</em></button>
+    <button class="fx-dock__btn" data-fx="effects" aria-pressed="true"><span>✨</span><em>Efectos</em></button>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+</body>
+</html>

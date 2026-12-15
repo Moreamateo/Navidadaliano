@@ -1,0 +1,167 @@
+/* =====================================================================
+   Efectos: cielo, estrellas, aurora, luces, transiciones, partículas
+   ===================================================================== */
+
+/* ---------- Cielo ---------- */
+.sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.sky__stars {
+  position: absolute; inset: -50%;
+  background-repeat: repeat;
+  animation: twinkle-field 6s ease-in-out infinite alternate;
+}
+.sky__stars--1 {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #fff8d6, transparent),
+    radial-gradient(1.2px 1.2px at 200px 150px, #fff, transparent),
+    radial-gradient(1px 1px at 60px 190px, #ffe9a8, transparent),
+    radial-gradient(1.6px 1.6px at 260px 40px, #fff, transparent);
+  background-size: 300px 220px;
+  opacity: .7;
+}
+.sky__stars--2 {
+  background-image:
+    radial-gradient(2px 2px at 50px 60px, #ffe7a0, transparent),
+    radial-gradient(1.4px 1.4px at 330px 210px, #fff, transparent),
+    radial-gradient(1px 1px at 180px 300px, #fff, transparent);
+  background-size: 420px 360px;
+  animation-duration: 9s;
+  animation-delay: -3s;
+  opacity: .55;
+}
+.sky__aurora {
+  position: absolute; left: -20%; right: -20%; top: -30%; height: 70%;
+  background:
+    radial-gradient(40% 50% at 30% 50%, rgba(47, 174, 114, .22), transparent 70%),
+    radial-gradient(35% 45% at 70% 40%, rgba(246, 196, 83, .10), transparent 70%),
+    radial-gradient(30% 40% at 50% 60%, rgba(224, 43, 67, .10), transparent 70%);
+  filter: blur(30px);
+  animation: aurora 22s ease-in-out infinite alternate;
+}
+.sky__moon {
+  position: absolute; top: 9vh; right: 7vw; width: 70px; height: 70px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbea, #f3e3b1 55%, #d9c17e 100%);
+  box-shadow: 0 0 40px rgba(255, 240, 190, .55), 0 0 120px rgba(255, 240, 190, .25);
+  opacity: .85;
+}
+@media (max-width: 640px) { .sky__moon { width: 44px; height: 44px; top: 12vh; } }
+
+#fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+/* ---------- Guirnalda de luces ---------- */
+.lights {
+  position: fixed; top: 0; left: 0; right: 0; height: 44px; z-index: 40; pointer-events: none;
+  display: flex; justify-content: space-around; align-items: flex-start;
+  padding: 0 10px;
+}
+.lights::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 18px;
+  border-bottom: 2px solid #1c3a29;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.bulb {
+  position: relative; top: 14px;
+  width: 11px; height: 18px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 6px 2px var(--c), 0 0 18px 4px var(--c);
+  animation: bulb 1.6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.bulb::before {
+  content: ""; position: absolute; top: -5px; left: 2px; width: 7px; height: 6px; border-radius: 2px; background: #2c3b31;
+}
+.bulb:nth-child(odd) { top: 20px; }
+body.has-topbar .lights { top: var(--topbar-h); opacity: .75; z-index: 4; }
+
+/* ---------- Transiciones entre páginas ---------- */
+.page { animation: page-in .75s var(--ease-out) both; }
+.page.is-leaving { animation: page-out .32s ease-in both; pointer-events: none; }
+@keyframes page-in {
+  0% { opacity: 0; transform: translateY(26px) scale(.985); filter: blur(8px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-14px) scale(.99); filter: blur(6px); }
+}
+.page-flash {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 217, 122, .35), transparent 55%);
+  animation: flash .7s ease-out forwards;
+}
+@keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+
+/* Aparición escalonada */
+[data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--delay, 0s); }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ---------- Partículas DOM (clic) ---------- */
+.spark {
+  position: fixed; z-index: 80; pointer-events: none;
+  width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+  background: var(--c, var(--gold-300));
+  box-shadow: 0 0 8px var(--c, var(--gold-300));
+  animation: spark .8s var(--ease-out) forwards;
+}
+.spark--star { background: none; box-shadow: none; width: auto; height: auto; color: var(--c); font-size: 14px; text-shadow: 0 0 8px var(--c); }
+@keyframes spark {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(.2) rotate(180deg); opacity: 0; }
+}
+.ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%);
+  transform: scale(0); animation: ripple .65s ease-out forwards;
+}
+@keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
+
+/* ---------- Animaciones reutilizables ---------- */
+@keyframes bulb {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: .35; filter: brightness(.6); box-shadow: none; }
+}
+@keyframes twinkle-field { from { opacity: .35; } to { opacity: .85; } }
+@keyframes aurora {
+  0% { transform: translateX(-6%) skewY(-3deg); }
+  100% { transform: translateX(6%) skewY(3deg); }
+}
+@keyframes gold-shine { from { background-position: 200% 0; } to { background-position: -50% 0; } }
+@keyframes spin-glow { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-16px) rotate(calc(var(--r, 0deg) * -1)); }
+}
+@keyframes sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(246, 196, 83, .55), var(--glow-gold); }
+  50% { box-shadow: 0 0 0 14px rgba(246, 196, 83, 0), var(--glow-gold); }
+}
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@keyframes pop-in { 0% { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(-3px, 1px) rotate(-3deg); }
+  40% { transform: translate(3px, -1px) rotate(3deg); }
+  60% { transform: translate(-2px, 2px) rotate(-2deg); }
+  80% { transform: translate(2px, -2px) rotate(2deg); }
+}
+@keyframes letter-in {
+  0% { opacity: 0; transform: translateY(40px) rotateX(-90deg) scale(.6); filter: blur(6px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes rays { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* ---------- Efectos reducidos / desactivados ---------- */
+body.fx-off .sky__stars,
+body.fx-off .sky__aurora,
+body.fx-off .bulb,
+body.fx-off .float,
+body.fx-off .tree-svg *,
+body.fx-off .gold-text { animation: none !important; }
+body.fx-off .page, body.fx-off .page.is-leaving { animation-duration: .01s !important; }
+body.fx-off [data-reveal] { opacity: 1; transform: none; transition: none; }
+body.fx-off .spark, body.fx-off .page-flash { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}

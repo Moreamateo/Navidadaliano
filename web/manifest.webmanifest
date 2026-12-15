@@ -1,0 +1,14 @@
+{
+  "name": "AMIGO INVISIBLE NAVIDAD 2026 FAMILIA ALIANO",
+  "short_name": "Amigo Invisible",
+  "description": "Una Navidad, muchos regalos y una sorpresa.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06261a",
+  "theme_color": "#06261a",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

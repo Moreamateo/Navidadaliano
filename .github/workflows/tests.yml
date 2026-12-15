@@ -1,0 +1,20 @@
+# Ejecuta las pruebas automáticas (algoritmo del sorteo + base de datos).
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Algoritmo del sorteo
+        run: node --test tests/draw.test.ts
+      - name: Base de datos (PGlite)
+        working-directory: tests/db
+        run: npm install --no-audit --no-fund && npm test
