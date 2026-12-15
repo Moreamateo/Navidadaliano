@@ -20,5 +20,4 @@ enable_signup = false
 minimum_password_length = 8
 
 [auth.email]
-enable_signup = false
 enable_confirmations = false

@@ -8,8 +8,8 @@
 // ⛔ NUNCA pongas aquí la clave secreta (sb_secret_...) ni la service_role.
 // =====================================================================
 export const CONFIG = Object.freeze({
-  SUPABASE_URL: "",              // ej: "https://abcdefghijkl.supabase.co"
-  SUPABASE_PUBLISHABLE_KEY: "",  // ej: "sb_publishable_xxxxxxxxxxxxxxxx"
+  SUPABASE_URL: "https://qfmokeqqcflgojbzbqhf.supabase.co",
+  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_SUs9NFkt9E4C0ASlbqBmBw_lsVXfyd5", // clave pública: se puede ver en el navegador
 
   // Dominio interno de las cuentas (no se envían correos). Debe coincidir
   // con AUTH_EMAIL_DOMAIN en supabase/functions/_shared/supabase.ts
