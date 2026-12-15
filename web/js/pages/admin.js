@@ -186,9 +186,10 @@ function drawView() {
         <h2>💰 Presupuesto y fecha</h2>
         <form id="settings-form">
           <div class="inline-form">
-            <div class="field"><label for="s-amount">Presupuesto por regalo</label><input class="input" id="s-amount" type="number" min="0" step="100" inputmode="decimal" value="${esc(s.budget_amount ?? "")}" placeholder="Ej: 20000" /></div>
+            <div class="field"><label for="s-amount">Presupuesto por regalo</label><input class="input" id="s-amount" type="number" min="0" step="100" inputmode="decimal" value="${esc(Number(s.budget_amount) === 0 ? "" : s.budget_amount ?? "")}" placeholder="Ej: 20000"${Number(s.budget_amount) === 0 && s.budget_amount !== null ? " disabled" : ""} /></div>
             <div class="field" style="flex:0 1 110px"><label for="s-cur">Moneda</label><input class="input" id="s-cur" maxlength="3" value="${esc(s.budget_currency || "ARS")}" /></div>
           </div>
+          <label class="check" style="display:flex;gap:10px;align-items:center;margin-top:10px;cursor:pointer"><input type="checkbox" id="s-unlimited"${s.budget_amount !== null && s.budget_amount !== undefined && Number(s.budget_amount) === 0 ? " checked" : ""} /> <span>♾️ Presupuesto <b>sin límite</b></span></label>
           <div class="field" style="margin-top:12px"><label for="s-date">Día del intercambio</label><input class="input" id="s-date" type="date" value="${esc(s.exchange_date || "")}" /></div>
           <div class="field"><label for="s-msg">Mensaje para la familia (opcional)</label><textarea class="textarea" id="s-msg" maxlength="500">${esc(s.message || "")}</textarea></div>
           <button class="btn btn--gold" type="submit">Guardar</button>
@@ -240,6 +241,8 @@ function paint() {
 async function reload() {
   data = await admin("overview");
   paint();
+  const cur = root?.querySelector("#budget-now");
+  if (cur) cur.textContent = fmtMoney(data.settings?.budget_amount, data.settings?.budget_currency || "ARS");
 }
 
 function showCodes(codes) {
@@ -390,7 +393,7 @@ export default {
           <h1 class="gold-text"><span class="gear">⚙️</span> Panel de administración</h1>
           <div id="admin-status"></div>
         </div>
-        <p class="muted" style="margin-top:-6px">Presupuesto actual: <b>${esc(fmtMoney(data.settings?.budget_amount, data.settings?.budget_currency || "ARS"))}</b></p>
+        <p class="muted" style="margin-top:-6px">Presupuesto actual: <b id="budget-now">${esc(fmtMoney(data.settings?.budget_amount, data.settings?.budget_currency || "ARS"))}</b></p>
         <div class="tabs" role="tablist" id="admin-tabs"></div>
         <div id="admin-body"></div>
       </div>`;
@@ -398,6 +401,14 @@ export default {
   mount(el) {
     root = el;
     paint();
+
+    root.addEventListener("change", (e) => {
+      if (e.target.id === "s-unlimited") {
+        const amount = $("#s-amount", root);
+        amount.disabled = e.target.checked;
+        if (e.target.checked) amount.value = "";
+      }
+    });
 
     root.addEventListener("input", (e) => {
       if (e.target.id === "filter") {
@@ -425,7 +436,7 @@ export default {
             toast(res.feasibility?.feasible ? "Restricción agregada" : "Restricción agregada, pero ahora el sorteo NO es posible", res.feasibility?.feasible ? "ok" : "error");
           } else if (form.id === "settings-form") {
             await admin("settings_update", {
-              budget_amount: $("#s-amount", form).value,
+              budget_amount: $("#s-unlimited", form).checked ? 0 : $("#s-amount", form).value,
               budget_currency: $("#s-cur", form).value.trim().toUpperCase() || "ARS",
               exchange_date: $("#s-date", form).value,
               message: $("#s-msg", form).value,

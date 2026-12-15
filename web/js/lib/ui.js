@@ -126,6 +126,7 @@ export function fmtDateTime(value) {
 
 export function fmtMoney(amount, currency = "ARS") {
   if (amount === null || amount === undefined || amount === "") return "A definir";
+  if (Number(amount) === 0) return "¡Sin límite!"; // 0 = presupuesto sin límite (se marca en el panel)
   try {
     return new Intl.NumberFormat("es-AR", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
   } catch {
