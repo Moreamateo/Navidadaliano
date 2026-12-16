@@ -160,7 +160,7 @@ begin
   perform pg_advisory_xact_lock(hashtext('aliano_navidad_2026_draw'));
   perform 1 from public.draw_settings where id for update;
 
-  delete from public.assignments;
+  delete from public.assignments where true; -- safeupdate de Supabase exige WHERE
   get diagnostics v_deleted = row_count;
 
   update public.draw_settings set status = 'open', drawn_at = null, drawn_by = null where id;
